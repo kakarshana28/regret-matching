@@ -1,0 +1,153 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+
+\title{A Full-Information External-Regret Bound for RM and RM+}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+
+\section{Setup and payoff-range convention}
+
+Consider a player with $K$ actions. At round $t$, the opponents' current mixed
+strategy fixes an expected payoff $u_t(a)$ for each pure action $a$. The player
+uses mixed strategy $x_t$ and receives expected payoff
+\[
+\bar u_t=\sum_{a=1}^{K}x_t(a)u_t(a).
+\]
+The instantaneous regret vector is
+\[
+r_t(a)=u_t(a)-\bar u_t.
+\]
+Let all pure-action expected payoffs lie in a common interval $[L,U]$ and define
+the payoff span
+\[
+\Delta=U-L.
+\]
+Since $\bar u_t$ is a convex combination of the values $u_t(a)$,
+\[
+|r_t(a)|=|u_t(a)-\bar u_t|\leq \Delta
+\quad\text{for every action and round.}
+\]
+For a matrix game with payoff matrix $M$, it is sufficient to take
+$\Delta=\max_{i,j}M_{ij}-\min_{i,j}M_{ij}$. The same span applies to the
+opponent's zero-sum payoff matrix $-M^\mathsf{T}$.
+
+The external regret after $T$ rounds is
+\[
+\operatorname{Regret}_T=\max_{a}\sum_{t=1}^{T}r_t(a).
+\]
+
+\section{Two-action case}
+
+For $K=2$, let $s_t$ denote the non-negative cumulative-regret state used to
+form the next strategy. The player chooses $x_t=s_{t-1}/\|s_{t-1}\|_1$ when
+$\|s_{t-1}\|_1>0$, and uses the uniform distribution otherwise. The
+instantaneous regret is centred on the payoff actually obtained, so
+\[
+x_t^\mathsf{T}r_t=0.
+\]
+Consequently $s_{t-1}^\mathsf{T}r_t=0$ whenever $s_{t-1}$ is nonzero; the same
+identity holds when it is zero. With coordinatewise truncation,
+\[
+\|s_t\|_2^2
+\leq \|s_{t-1}+r_t\|_2^2
+=\|s_{t-1}\|_2^2+\|r_t\|_2^2
+\leq \|s_{t-1}\|_2^2+2\Delta^2.
+\]
+Starting from $s_0=0$ and adding the inequality over $T$ rounds gives
+$\|s_T\|_2^2\leq 2\Delta^2T$. Thus
+$\operatorname{Regret}_T\leq\Delta\sqrt{2T}$.
+
+\section{General $K$-action proof}
+
+Let $R_t$ be the raw cumulative regret state for plain RM and define
+$s_t=(R_t)_+$ coordinatewise. For RM+, define the update directly by
+$s_t=(s_{t-1}+r_t)_+$. In both algorithms, the strategy at round $t$ is
+proportional to $s_{t-1}$ when its sum is positive, and uniform otherwise.
+
+\begin{lemma}[Zero cross term]
+For every round,
+\[
+s_{t-1}^{\mathsf T}r_t=0.
+\]
+\end{lemma}
+\begin{proof}
+If $\|s_{t-1}\|_1>0$, the strategy is
+$x_t=s_{t-1}/\|s_{t-1}\|_1$. By the definition of the played payoff,
+\[
+x_t^\mathsf{T}r_t
+=\sum_a x_t(a)\bigl(u_t(a)-\bar u_t\bigr)
+=\bar u_t-\bar u_t=0.
+\]
+Multiplying by $\|s_{t-1}\|_1$ gives the claim. If $s_{t-1}=0$, the inner
+product is zero directly.
+\end{proof}
+
+\begin{lemma}[Potential growth]
+For either update rule,
+\[
+\|s_t\|_2^2
+\leq \|s_{t-1}\|_2^2+\|r_t\|_2^2.
+\]
+\end{lemma}
+\begin{proof}
+For RM+, $s_t=(s_{t-1}+r_t)_+$. For plain RM, every coordinate of the raw
+state at time $t-1$ is at most the corresponding coordinate of $s_{t-1}$,
+so $s_t=(R_t)_+\leq(s_{t-1}+r_t)_+$ coordinatewise. Since truncation at zero
+cannot increase the square of a real number,
+\[
+\|s_t\|_2^2
+\leq\|s_{t-1}+r_t\|_2^2
+=\|s_{t-1}\|_2^2
++2s_{t-1}^{\mathsf T}r_t+\|r_t\|_2^2.
+\]
+The cross term vanishes by the previous lemma.
+\end{proof}
+
+The payoff-span condition gives $|r_t(a)|\leq\Delta$ for each of the $K$
+actions, hence
+\[
+\|r_t\|_2^2=\sum_{a=1}^{K}r_t(a)^2\leq K\Delta^2.
+\]
+Adding the potential inequality from $t=1$ to $T$, with $s_0=0$, yields
+\[
+\|s_T\|_2^2\leq K\Delta^2T.
+\]
+
+For plain RM, $s_T(a)=\max(0,\sum_{t=1}^{T}r_t(a))$. For RM+, the clamped
+state satisfies $s_T(a)\geq\sum_{t=1}^{T}r_t(a)$ coordinatewise; this follows
+by induction from $s_t(a)=\max(0,s_{t-1}(a)+r_t(a))$. Therefore, in either
+case,
+\[
+\begin{aligned}
+\operatorname{Regret}_T
+&=\max_a\sum_{t=1}^{T}r_t(a)\\
+&\leq\max_a s_T(a)\\
+&\leq\|s_T\|_2\\
+&\leq\Delta\sqrt{KT}.
+\end{aligned}
+\]
+
+\begin{theorem}
+Under full-information feedback, with $K$ actions and instantaneous regret
+magnitude bounded by the payoff span $\Delta$, both plain RM and the stated
+RM+ update satisfy
+\[
+\boxed{\operatorname{Regret}_T\leq\Delta\sqrt{KT}},
+\qquad
+\boxed{\frac{\operatorname{Regret}_T}{T}
+\leq\Delta\sqrt{\frac{K}{T}}}.
+\]
+\end{theorem}
+
+The proof uses exact expected payoffs against the opponents' mixed strategies.
+It does not establish the same statement for sampled bandit feedback without
+an additional estimation argument.
+
+\end{document}

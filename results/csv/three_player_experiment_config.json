@@ -1,0 +1,85 @@
+{
+  "iterations": 50000,
+  "algorithms": [
+    "rm",
+    "rm_plus"
+  ],
+  "checkpoints": [
+    10,
+    18,
+    34,
+    62,
+    114,
+    209,
+    385,
+    707,
+    1299,
+    2387,
+    4387,
+    8060,
+    14810,
+    27212,
+    50000
+  ],
+  "random_seeds": [
+    20261222,
+    20261223,
+    20261224
+  ],
+  "games": [
+    {
+      "game_id": "three_player_coordination",
+      "kind": "structured",
+      "seed": "",
+      "shape": [
+        2,
+        2,
+        2
+      ]
+    },
+    {
+      "game_id": "three_player_congestion",
+      "kind": "structured",
+      "seed": "",
+      "shape": [
+        2,
+        2,
+        2
+      ]
+    },
+    {
+      "game_id": "three_player_random_seed_20261222",
+      "kind": "random",
+      "seed": 20261222,
+      "shape": [
+        2,
+        2,
+        2
+      ]
+    },
+    {
+      "game_id": "three_player_random_seed_20261223",
+      "kind": "random",
+      "seed": 20261223,
+      "shape": [
+        2,
+        2,
+        2
+      ]
+    },
+    {
+      "game_id": "three_player_random_seed_20261224",
+      "kind": "random",
+      "seed": 20261224,
+      "shape": [
+        2,
+        2,
+        2
+      ]
+    }
+  ],
+  "payoff_generation": "three independent uniform[-1,1] payoff tensors for each seeded random game",
+  "expected_joint_distribution": "sum of per-round product distributions of played mixed strategies, divided by iterations",
+  "sampled_joint_distribution": "one independent seeded action draw per player per round, accumulated as integer joint counts",
+  "sampling_seed": "fixed per game and shared by RM and RM+ for reproducible finite-sample diagnostics"
+}
