@@ -38,7 +38,7 @@ These notes record methodological safeguards, implementation checks, and limits 
 - **Game set:** Two structured games (coordination and congestion) and three seeded random games; each game uses one 2×2×2 payoff tensor per player. RM and RM+ produce ten runs of 50,000 rounds.
 - **Expected table:** At each round, the code forms the product distribution of the three current mixed strategies and adds it to the accumulated expected joint counts. After normalisation, its marginals match the players' average strategies.
 - **Sampled table:** A fixed-seed draw selects one action for each player per round and increments an integer joint-action count. This empirical table includes finite-sampling variation and does not drive the full-information regret update.
-- **Result:** The largest final expected-distribution CCE gap is `1.75896e-5`; the largest final sampled-distribution CCE gap is `0.0036`.
+- **Result:** The largest final expected-distribution CCE gap is `1.745140325e-5`; the largest final sampled-distribution CCE gap is `0.0036`.
 - **Equilibrium boundary:** External regret controls fixed-action deviations and the CCE gap. The CE gap is reported only as a diagnostic; the procedure does not claim a CE or Nash guarantee for general-sum games.
 
 ## 7. Logarithmic plotting floor
@@ -52,8 +52,20 @@ These notes record methodological safeguards, implementation checks, and limits 
 - **Issue:** The original GitHub Actions command ran `python -m pytest -q` without adding the `src/` directory to Python's import path. Tests importing `rm` therefore could fail on a clean GitHub runner even when the source files were present.
 - **Correction:** The workflow sets `PYTHONPATH: src` at the job level before running pytest. The `docs/.gitkeep` file keeps the `docs/` directory in a fresh clone because `tests/test_setup.py` checks for that directory.
 - **Local check:** The reconstructed Phases 0–6 suite passes all 26 tests on Python 3.13.18 with `PYTHONPATH=src`.
-- **Boundary:** The GitHub-hosted workflow result is not stated as passed until the corrected workflow runs after the files are committed and pushed.
+- **Hosted CI:** The GitHub Actions workflow passed on commit `4dba20c` (31 seconds, `ubuntu-latest`, Python 3.12). The final documentation and release commit still requires its own hosted workflow run.
 
 ## 9. Not covered by the current experiments
 
 Wall-clock and memory benchmarks, sensitivity sweeps over `BASE_SEED`, and larger payoff matrices beyond the selected action sizes are not part of the current experiment set. The two-player and three-player conclusions remain bounded by their stated games, seeds, and iteration budgets.
+
+## 10. Clean-clone reproduction
+
+- **Source revision:** `4dba20c` from the public GitHub repository.
+- **Execution environment:** Google Colab, Python `3.13.18`, NumPy `2.4.6`, SciPy `1.16.3`, Matplotlib `3.10.0`, and pytest `9.2.0`.
+- **Test suite:** All 26 repository tests passed from the fresh clone.
+- **Experiment reproduction:** `experiments/run_two_player.py`, `experiments/validate_two_player_bounds.py`, and `experiments/run_three_player.py` completed in the documented order.
+- **Two-player results:** At the 10,000-iteration checkpoint across 24 seeded random games, median exploitability is `0.0091379485` for RM and `0.0029025557` for RM+. RM+ is lower in 20 games, RM in 0, with 4 numerical ties.
+- **Phase 5 audit:** 1,040,000 player-round regret-bound checks and 676 exploitability-bound checkpoint checks passed. The saved checkpoint records contain no bound violations.
+- **Three-player results:** Across five games and ten algorithm-game runs at 50,000 rounds, the maximum expected-distribution CCE gap is `1.74514033e-05` and the maximum sampled-distribution CCE gap is `0.0036`. All 450 expected-CCE bound checks passed without violations.
+- **Joint distributions:** Expected and sampled joint tables each have total mass 1.0 and 50,000 total counts. The expected joint marginals match the average strategies within numerical tolerance.
+- **Scope:** These are reproducibility results for the recorded source revision, runtime, selected seeds, payoff instances, and iteration budgets; they do not establish a universal RM/RM+ ranking or a general-sum Nash or CE guarantee.

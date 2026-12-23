@@ -19,7 +19,7 @@ Files:
 - Two structured games: coordination and congestion.
 - Three seeded random games: 20261222, 20261223, and 20261224.
 - RM and RM+ each ran for 50,000 rounds per game.
-- **25 project tests passed**, including seven focused three-player tests.
+- **26 tests passed in the complete repository suite**, including seven focused three-player tests.
 - **450 per-player checkpoint records** and **1,200 three-dimensional joint-profile records** were saved.
 
 Two joint tables are retained. The expected table sums each round's product distribution from the three played mixed strategies; its fractional entries are expected counts and its marginals match the time-average strategies. A separate fixed-seed draw samples one action per player per round and records integer realised joint counts. The expected-distribution CCE gap is checked against external regret; the sampled-distribution CCE gap is reported separately as a finite-sampling diagnostic.

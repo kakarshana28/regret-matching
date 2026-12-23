@@ -75,13 +75,13 @@ The experiment contains standard rock–paper–scissors, a biased $2\times2$ re
 
 At the final checkpoint, RM+ has lower average-pair exploitability in 20 of the 24 seeded games, RM is lower in none, and four are numerical ties under the configured floating-point tolerance. Median final exploitability is `0.0091379485` for RM and `0.0029025557` for RM+. These results describe the fixed seed set and iteration budget; they do not establish a universal ranking.
 
-![Figure 1. Median average-pair exploitability across the 24 seeded random games; the shaded regions show the interquartile spread. The dashed curve is a slope guide, not the theorem bound.](figures/figure1_two_player_median_exploitability.png)
+![Median average-pair exploitability across the 24 seeded random games; the shaded regions show the interquartile spread. The dashed curve is a slope guide, not the theorem bound.](figures/figure1_two_player_median_exploitability.png)
 
 A separate Phase 5 audit replays both reference games and all 24 seeded games and checks each player's raw cumulative external regret at every round. It reports `1,040,000` player-round regret-bound checks and `676` exploitability-bound checkpoint checks without violations.
 
-![Figure 2. Median measured cumulative external regret and median payoff-span bound across the 104 player-algorithm-game trajectories; the shaded region shows the interquartile spread.](figures/figure2_phase5_regret_vs_bound.png)
+![Median measured cumulative external regret and median payoff-span bound across the 104 player-algorithm-game trajectories; the shaded region shows the interquartile spread.](figures/figure2_phase5_regret_vs_bound.png)
 
-![Figure 3. Median measured average-pair exploitability and median game-specific theorem bound across the 676 saved game-algorithm-checkpoint observations; the shaded region shows the interquartile spread.](figures/figure3_phase5_exploitability_vs_bound.png)
+![Median measured average-pair exploitability and median game-specific theorem bound across the 676 saved game-algorithm-checkpoint observations; the shaded region shows the interquartile spread.](figures/figure3_phase5_exploitability_vs_bound.png)
 
 The bounds are loose because the proof applies the full payoff span at every action and round, sums worst-case squared increments, and bounds the largest positive coordinate by the full Euclidean norm. These steps ignore payoff-specific structure and cancellation in the realised updates. At the final iteration, four of 104 player-run trajectories have zero measured positive external regret; among nonzero final observations, the median ratio of proven bound to measured regret is `34.9`.
 
@@ -98,15 +98,15 @@ The three-player experiment uses two structured games—a coordination game and 
 
 The expected joint distribution adds the product distribution of the three played mixed strategies at every round. Its marginals match the players' average strategies. The sampled joint distribution instead records one fixed-seed action draw per player per round, so its entries are integer counts and its CCE gap includes finite-sampling variation.
 
-The expected-distribution CCE gap equals each player's average external-regret measure. Across the ten game-algorithm runs, the largest final expected-distribution CCE gap is `1.75896e-5`. The largest sampled-distribution CCE gap is `0.0036`. The sampled gap is reported separately because finite sampling adds variation that is not part of the deterministic full-information regret update.
+The expected-distribution CCE gap equals each player's average external-regret measure. Across the ten game-algorithm runs, the largest final expected-distribution CCE gap is `1.745140325e-5`. The largest sampled-distribution CCE gap is `0.0036`. The sampled gap is reported separately because finite sampling adds variation that is not part of the deterministic full-information regret update.
 
-![Figure 4. Expected-distribution CCE-gap trajectories for each player across the five three-player games and both algorithms. The logarithmic plotting floor affects display only; CSV files retain exact zero values.](figures/figure4_three_player_expected_cce_gaps.png)
+![Expected-distribution CCE-gap trajectories for each player across the five three-player games and both algorithms. The logarithmic plotting floor affects display only; CSV files retain exact zero values.](figures/figure4_three_player_expected_cce_gaps.png)
 
 The CE gap is included only as a diagnostic. Ordinary external regret controls fixed deviations and targets CCE; it does not guarantee the stronger recommendation-dependent CE condition (Hart & Mas-Colell, 2000). The experiment does not claim that the three-player procedure computes a Nash equilibrium.
 
 | Metric | Games | Runs (RM & RM+) | Iterations ($T$) | Largest final gap |
 | --- | ---: | ---: | ---: | ---: |
-| Expected-distribution CCE gap | 5 (2 structured, 3 random) | 10 | 50,000 | `1.75896e-5` |
+| Expected-distribution CCE gap | 5 (2 structured, 3 random) | 10 | 50,000 | `1.745140325e-5` |
 | Sampled-distribution CCE gap | 5 (2 structured, 3 random) | 10 | 50,000 | `0.0036` |
 
 *Table 2. Summary of three-player $2\times2\times2$ CCE gap diagnostics at $T=50,000$.*
@@ -123,7 +123,7 @@ The project focuses on full-information regret matching in simultaneous finite g
 
 The experiments check the stated regret and exploitability bounds against complete two-player trajectories and extend the same external-regret logic to three-player CCE measurements. RM+ has lower final exploitability on most games in the selected two-player seed set, while both algorithms satisfy the tested theoretical bounds.
 
-In the three-player runs, expected-distribution CCE gaps remain below `1.76e-5` at 50,000 rounds. Separating expected and sampled joint distributions keeps the full-information regret result distinct from finite-sampling variation. The results support CCE as the measured no-regret target for these general-sum games, without treating it as Nash or CE.
+In the three-player runs, the maximum expected-distribution CCE gap is `1.745140325e-5` at 50,000 rounds. Separating expected and sampled joint distributions keeps the full-information regret result distinct from finite-sampling variation. The results support CCE as the measured no-regret target for these general-sum games, without treating it as Nash or CE.
 
 ## References
 
@@ -131,4 +131,4 @@ Cesa-Bianchi, N., & Lugosi, G. (2006). *Prediction, Learning, and Games*. Cambri
 
 Hart, S., & Mas-Colell, A. (2000). A simple adaptive procedure leading to correlated equilibrium. *Econometrica, 68*(5), 1127–1150. https://doi.org/10.1111/1468-0262.00153
 
-Tammelin, O. (2014). *Solving Large Imperfect Information Games Using CFR+*. arXiv:1407.5042. https://arxiv.org/abs/1407.5042
+Tammelin, O. (2014). *Solving Large Imperfect Information Games Using CFR+*. [arXiv:1407.5042](https://arxiv.org/abs/1407.5042)

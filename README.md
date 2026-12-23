@@ -54,7 +54,7 @@ export PYTHONPATH=src
 python -m pytest -q
 ```
 
-The GitHub Actions workflow at `.github/workflows/ci.yml` sets `PYTHONPATH: src` and runs `python -m pytest -q`, which collects the full test suite. The reconstructed project suite passed locally with **26 tests** on Python 3.13.18 using that import-path setting. The hosted GitHub Actions result is not asserted here; it is recorded by GitHub after the corrected workflow is committed and run.
+The GitHub Actions workflow at `.github/workflows/ci.yml` sets `PYTHONPATH: src` and runs `python -m pytest -q`, which collects the full test suite. The reconstructed project suite passed locally with **26 tests** on Python 3.13.18 using that import-path setting. The hosted workflow passed on commit `4dba20c` (31 seconds, `ubuntu-latest`, Python 3.12). The final documentation and release commit will require a new hosted workflow run.
 
 The `docs/.gitkeep` file keeps the `docs/` directory in a fresh clone because `tests/test_setup.py` checks that directory's presence.
 
@@ -96,7 +96,7 @@ These results describe the fixed 24-game seed set and the 10,000-iteration budge
 
 The three-player set contains two structured games (coordination and congestion) and three seeded random games. Each of the five games has one 2×2×2 payoff tensor per player; both algorithms run on every game, giving ten runs.
 
-- The expected-distribution CCE gap is the best fixed-action deviation gain against the expected joint distribution. Its largest final value across the ten runs is **1.75896 × 10⁻⁵**.
+- The expected-distribution CCE gap is the best fixed-action deviation gain against the expected joint distribution. Its largest final value across the ten runs is **1.74514 × 10⁻⁵**.
 - The sampled-distribution CCE gap is calculated from seeded realised action counts and has a largest final value of **0.0036**.
 - The expected and sampled tables are kept separate because finite action sampling introduces variation that does not enter the deterministic full-information regret updates.
 - The CE gap is diagnostic only. External regret controls fixed deviations and targets CCE; it does not guarantee the recommendation-dependent CE condition or Nash equilibrium in general-sum games.
