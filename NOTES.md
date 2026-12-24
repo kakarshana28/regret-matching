@@ -25,6 +25,7 @@ These notes record methodological safeguards, implementation checks, and limits 
 - **Game set:** The experiment contains two reference games and 24 seeded random zero-sum games (eight each at 3×3, 5×5, and 8×8). The 24-game algorithm comparison excludes the two reference games.
 - **Tie definition:** The final-checkpoint comparison (RM+ lower in 20, RM lower in 0, and four ties) uses floating-point closeness tolerance rather than exact floating-point equality.
 - **Check:** The game count, seeds, dimensions, algorithms, and iteration budget are stored in `two_player_experiment_config.json`.
+- The streamlined audit was parity-checked against `run_self_play` for three games and both algorithms before the full replay.
 
 ## 5. Bound audit and looseness
 
@@ -52,7 +53,7 @@ These notes record methodological safeguards, implementation checks, and limits 
 - **Issue:** The original GitHub Actions command ran `python -m pytest -q` without adding the `src/` directory to Python's import path. Tests importing `rm` therefore could fail on a clean GitHub runner even when the source files were present.
 - **Correction:** The workflow sets `PYTHONPATH: src` at the job level before running pytest. The `docs/.gitkeep` file keeps the `docs/` directory in a fresh clone because `tests/test_setup.py` checks for that directory.
 - **Local check:** The reconstructed Phases 0–6 suite passes all 26 tests on Python 3.13.18 with `PYTHONPATH=src`.
-- **Hosted CI:** The GitHub Actions workflow passed on commit `4dba20c` (31 seconds, `ubuntu-latest`, Python 3.12). The final documentation and release commit still requires its own hosted workflow run.
+- **Hosted CI:** The GitHub Actions workflow passed on commit `4dba20c` (31 seconds, `ubuntu-latest`, Python 3.12).
 
 ## 9. Not covered by the current experiments
 

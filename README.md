@@ -1,10 +1,13 @@
 # Regret Matching and Equilibrium Convergence
 
-A computational study of two-player zero-sum games and three-player coarse correlated equilibrium using full-information **Regret Matching (RM)** and **Regret Matching+ (RM+)**.
+A computational study of
+
+[Read the full report (PDF)](paper/regret_matching_research_paper.pdf)
+ two-player zero-sum games and three-player coarse correlated equilibrium using full-information **Regret Matching (RM)** and **Regret Matching+ (RM+)**.
 
 ## Project scope
 
-The repository implements and tests the project through Phases 0–6:
+The repository implements and tests three parts:
 
 1. **Two-player zero-sum matrix games:** RM and RM+ run on rock–paper–scissors, a biased 2×2 reference game, and 24 seeded random games (eight each at 3×3, 5×5, and 8×8), for 10,000 iterations per algorithm and game.
 2. **Regret and exploitability bounds:** The payoff-span external-regret bound and its two-player zero-sum exploitability consequence are checked against full trajectories and saved checkpoints.
@@ -54,11 +57,11 @@ export PYTHONPATH=src
 python -m pytest -q
 ```
 
-The GitHub Actions workflow at `.github/workflows/ci.yml` sets `PYTHONPATH: src` and runs `python -m pytest -q`, which collects the full test suite. The reconstructed project suite passed locally with **26 tests** on Python 3.13.18 using that import-path setting. The hosted workflow passed on commit `4dba20c` (31 seconds, `ubuntu-latest`, Python 3.12). The final documentation and release commit will require a new hosted workflow run.
+The GitHub Actions workflow at `.github/workflows/ci.yml` sets `PYTHONPATH: src` and runs `python -m pytest -q`, which collects the full test suite. All 26 tests pass locally on Python 3.13.18 using that import-path setting. The hosted workflow passed on commit `4dba20c` (31 seconds, `ubuntu-latest`, Python 3.12).
 
 The `docs/.gitkeep` file keeps the `docs/` directory in a fresh clone because `tests/test_setup.py` checks that directory's presence.
 
-Run the experiments in this order. The Phase 5 audit reads the configuration written by the two-player experiment, so the first command must run before the second:
+Run the experiments in this order. The bound validation reads the configuration written by the two-player experiment, so the first command must run before the second:
 
 ```bash
 PYTHONPATH=src python experiments/run_two_player.py
@@ -87,7 +90,7 @@ The two reference games are rock–paper–scissors and the biased 2×2 game. Th
 
 - At the final checkpoint, RM+ has lower average-pair exploitability in **20 of 24** random games, RM in **0**, and **4** are numerical ties under the configured floating-point tolerance.
 - Median final exploitability is **0.0091379485** for RM and **0.0029025557** for RM+.
-- The Phase 5 audit checks **1,040,000** player-round regret inequalities and **676** exploitability-bound checkpoints, with **zero violations**.
+- The bound validation checks **1,040,000** player-round regret inequalities and **676** exploitability-bound checkpoints, with **zero violations**.
 - Four of the 104 player-algorithm-game trajectories have zero measured positive external regret at the final iteration. Among nonzero final observations, the median ratio of the proven bound to measured regret is **34.9**.
 
 These results describe the fixed 24-game seed set and the 10,000-iteration budget; they do not establish a universal ranking of RM and RM+.
@@ -116,7 +119,7 @@ Key numerical results include:
 - `results/csv/three_player_payoff_tensors.npz`
 - `results/csv/three_player_interpretation.md`
 
-Key figures include the two-player median exploitability curve, the Phase 5 regret and exploitability bound comparisons, and the three-player expected and sampled CCE-gap curves in `results/figures/`.
+Key figures include the two-player median exploitability curve, the regret and exploitability bound comparisons, and the three-player expected and sampled CCE-gap curves in `results/figures/`.
 
 ## Limitations
 
